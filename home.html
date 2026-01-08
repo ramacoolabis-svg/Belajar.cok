@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Premium Linktree</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+        body.dark {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+        }
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s infinite linear;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+        .container {
+            text-align: center;
+            max-width: 450px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(15px);
+            animation: bounceIn 1.5s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            animation: slideInLeft 1.2s ease-out;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        @keyframes slideInLeft {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        p {
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            animation: fadeInUp 1.5s ease-out 0.5s both;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .button {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            margin: 12px 0;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        .button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        .button:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(45deg, #feca57, #ff6b6b);
+        }
+        .settings-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        .settings-link:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="container">
+        <h1 id="title">My Premium Linktree</h1>
+        <p id="subtitle">Selamat datang! Klik tombol untuk eksplorasi.</p>
+        <div id="buttons-container">
+            <!-- Tombol dimuat dari localStorage -->
+        </div>
+        <a href="websetting.html" class="settings-link">⚙️ Buka Pengaturan</a>
+    </div>
+
+    <script>
+        // Partikel latar belakang
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 10 + 5 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Load settings dari localStorage
+        function loadSettings() {
+            const title = localStorage.getItem('title') || 'My Premium Linktree';
+            const subtitle = localStorage.getItem('subtitle') || 'Selamat datang! Klik tombol untuk eksplorasi.';
+            const buttons = JSON.parse(localStorage.getItem('buttons')) || [
+                { text: '📸 Instagram', link: 'https://instagram.com/username' },
+                { text: '🐦 Twitter', link: 'https://twitter.com/username' },
+                { text: '🎥 YouTube', link: 'https://youtube.com/channel/username' },
+                { text: '💻 GitHub', link: 'https://github.com/username' }
+            ];
+            document.getElementById('title').textContent = title;
+            document.getElementById('subtitle').textContent = subtitle;
+            const container = document.getElementById('buttons-container');
+            container.innerHTML = '';
+            buttons.forEach(btn => {
+                const button = document.createElement('a');
+                button.className = 'button';
+                button.textContent = btn.text;
+                button.href = btn.link;
+                button.target = '_blank';
+                container.appendChild(button);
+            });
+        }
+
+        // Load on page load
+        window.onload = function() {
+            loadSettings();
+            if (localStorage.getItem('theme') === 'dark') {
+                document.body.classList.add('dark');
+            }
+        };
+    </script>
+</body>
+</html>
